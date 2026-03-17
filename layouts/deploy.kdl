@@ -1,0 +1,44 @@
+// Three-stage deployment workflow
+// Stage 1 (top): pre-deploy checks / migrations
+// Stage 2 (middle): service deployment
+// Stage 3 (bottom): post-deploy verification
+layout {
+    pane size=1 borderless=true {
+        plugin location="compact-bar"
+    }
+    pane split_direction="horizontal" {
+        // Stage 1: Pre-deploy
+        pane split_direction="vertical" name="pre-deploy" size="30%" {
+            pane name="migrations" {
+                command "bash"
+                args "-c" "echo '── Stage 1: Pre-deploy ──' && exec bash"
+            }
+            pane name="checks" {
+                command "bash"
+                args "-c" "echo '── Health checks ──' && exec bash"
+            }
+        }
+        // Stage 2: Deploy
+        pane split_direction="vertical" size="40%" {
+            pane name="backend-deploy" {
+                command "bash"
+                args "-c" "echo '── Stage 2: Backend deploy ──' && exec bash"
+            }
+            pane name="frontend-deploy" {
+                command "bash"
+                args "-c" "echo '── Stage 2: Frontend deploy ──' && exec bash"
+            }
+        }
+        // Stage 3: Verify + control
+        pane split_direction="vertical" size="30%" {
+            pane name="verify" {
+                command "bash"
+                args "-c" "echo '── Stage 3: Post-deploy verify ──' && exec bash"
+            }
+            pane name="control" focus=true {
+                command "bash"
+                args "-c" "echo '── Deploy control ──' && exec bash"
+            }
+        }
+    }
+}

@@ -1,0 +1,32 @@
+// Multi-log monitoring workspace
+// Customize the commands to match your services
+layout {
+    pane size=1 borderless=true {
+        plugin location="compact-bar"
+    }
+    pane split_direction="vertical" {
+        // Left: primary logs (60%)
+        pane split_direction="horizontal" size="60%" {
+            pane name="app-logs" {
+                command "bash"
+                args "-c" "echo 'App logs — replace with: docker logs -f your-app' && exec bash"
+            }
+            pane name="error-logs" {
+                command "bash"
+                args "-c" "echo 'Error logs — replace with: tail -f /var/log/app/error.log' && exec bash"
+            }
+        }
+        // Right: status + secondary logs (40%)
+        pane split_direction="horizontal" size="40%" {
+            pane name="status" {
+                command "bash"
+                args "-c" "echo 'Status — replace with: watch docker ps' && exec bash"
+            }
+            pane name="secondary-logs" {
+                command "bash"
+                args "-c" "echo 'Secondary logs — replace with your command' && exec bash"
+            }
+            pane name="shell" focus=true
+        }
+    }
+}

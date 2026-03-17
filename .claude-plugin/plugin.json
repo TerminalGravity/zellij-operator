@@ -1,0 +1,12 @@
+{
+  "name": "zellij-operator",
+  "description": "Give Claude Code full control of Zellij terminal sessions — monitor panes, spawn commands, apply layouts, and orchestrate multi-pane workflows from a single conversation.",
+  "version": "0.1.0",
+  "author": {
+    "name": "TerminalGravity"
+  },
+  "homepage": "https://github.com/TerminalGravity/zellij-operator",
+  "repository": "https://github.com/TerminalGravity/zellij-operator",
+  "license": "MIT",
+  "keywords": ["zellij", "terminal", "multiplexer", "orchestration", "devops", "monitoring"]
+}

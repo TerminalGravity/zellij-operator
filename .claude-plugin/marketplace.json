@@ -1,0 +1,21 @@
+{
+  "name": "terminal-gravity",
+  "owner": {
+    "name": "TerminalGravity",
+    "email": ""
+  },
+  "metadata": {
+    "description": "Claude Code plugins by TerminalGravity"
+  },
+  "plugins": [
+    {
+      "name": "zellij-operator",
+      "source": "./",
+      "description": "Give Claude Code full control of Zellij terminal sessions — monitor panes, spawn commands, apply layouts, and orchestrate multi-pane workflows.",
+      "version": "0.1.0",
+      "category": "terminal",
+      "tags": ["zellij", "terminal", "multiplexer", "orchestration", "devops"],
+      "keywords": ["zellij", "tmux", "terminal", "panes", "layouts"]
+    }
+  ]
+}

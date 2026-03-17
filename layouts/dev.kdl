@@ -1,0 +1,23 @@
+// Dev workspace: editor area + terminal + file tree
+layout {
+    pane size=1 borderless=true {
+        plugin location="compact-bar"
+    }
+    pane split_direction="vertical" {
+        // File tree (narrow left panel)
+        pane name="files" size="20%" {
+            command "bash"
+            args "-c" "ls -la && exec bash"
+        }
+        // Main editor area
+        pane name="editor" size="55%" focus=true
+        // Side panel: terminal + logs
+        pane split_direction="horizontal" size="25%" {
+            pane name="terminal"
+            pane name="output" {
+                command "bash"
+                args "-c" "echo 'Output pane ready' && exec bash"
+            }
+        }
+    }
+}
